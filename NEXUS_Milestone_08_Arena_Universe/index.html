@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="chaos">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NEXUS — enter a universe built for players. Discover, compete and evolve.">
+  <meta name="theme-color" content="#071516">
+  <title>NEXUS — Arena Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/arena-redesign.css">
+  <script src="js/theme.js" defer></script>
+  <script src="js/navigation.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/easter-eggs.js" defer></script>
+  <script src="js/cyberpunk.js" defer></script>
+  <script src="js/redesign.js" defer></script>
+  <script type="module" src="js/3d-background.js"></script>
+</head>
+<body>
+  <canvas class="nexus-3d-bg" id="nexus3D" aria-hidden="true"></canvas>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="ambient ambient-three" aria-hidden="true"></div>
+  <div class="ambient ambient-four" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-mark">NEXUS<span>.</span></div><div class="boot-line">ESTABLISHING SECURE CONNECTION<span class="boot-dots">...</span></div><div class="boot-progress"><i></i></div><small>NETWORK // SECTOR 07</small></div>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#top" aria-label="NEXUS home">
+      <span class="brand-mark"><span></span><span></span><span></span></span>
+      <span>NEXUS<span class="brand-period">.</span></span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#top">Home</a>
+      <a class="nav-link" href="#universe">Universe</a>
+      <a class="nav-link" href="#missions">Missions</a>
+      <a class="nav-link" href="#loadout">Game modes</a>
+      <a class="nav-link" href="#techlab">Tech lab</a>
+      <a class="nav-link" href="#community">Community</a>
+      <a class="nav-link" href="#archive">Archive</a>
+    </nav>
+
+    <div class="header-actions">
+      <label class="theme-picker-label" for="themeSelect">THEME</label>
+      <select class="theme-select" id="themeSelect" aria-label="Choose website theme">
+        <option value="chaos">✦ Chaos</option>
+        <option value="dark">Dark Glass</option>
+        <option value="midnight">Midnight</option>
+        <option value="crimson">Crimson</option>
+        <option value="emerald">Emerald</option>
+        <option value="sunset">Sunset</option>
+        <option value="light">Light</option>
+      </select>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch to light theme" title="Quick switch: light / chaos">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.7 8.7 0 1 0 20.4 15.2Z"></path></svg>
+      </button>
+      <button class="icon-action" id="settingsOpen" type="button" aria-label="Open settings" title="System settings">⚙</button>
+      <button class="button button-small button-outline header-join" id="terminalOpen" type="button">Terminal <span>⌁</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-shell" aria-labelledby="heroTitle">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status-dot"></span> THE NEXT GENERATION OF GAMING</div>
+        <h1 id="heroTitle">ENTER THE<br><span class="gradient-text">UNKNOWN.</span></h1>
+        <p class="hero-description">A universe shaped by players. Discover new worlds, take on challenges, and build a legacy that is yours alone.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#universe">Explore NEXUS <span class="button-arrow">↗</span></a>
+          <a class="text-link" href="#missions"><span class="play-icon">▶</span> Discover the experience</a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true"><span>R</span><span>K</span><span>M</span><span>+</span></div>
+          <p><strong>Built for players.</strong><br><span>Made for the next level.</span></p>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal reveal-delay" aria-label="Abstract portal artwork">
+        <div class="visual-grid"></div>
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="portal">
+          <div class="portal-core"></div>
+          <div class="portal-ring ring-one"></div>
+          <div class="portal-ring ring-two"></div>
+          <div class="portal-ring ring-three"></div>
+          <div class="portal-glow"></div>
+        </div>
+        <div class="visual-label label-top"><span>SECTOR 07</span><i></i> ONLINE</div>
+        <div class="visual-label label-bottom"><span class="tiny-bars">▂ ▄ ▆ ▇</span> SIGNAL DETECTED</div>
+        <div class="floating-card card-top"><span class="card-icon">✳</span><span><small>YOUR NEXT WORLD</small><strong>IS WAITING</strong></span></div>
+        <div class="floating-card card-bottom"><span class="mini-pulse"></span><span><small>NEXUS NETWORK</small><strong>Connection stable</strong></span><span class="signal">98%</span></div>
+        <span class="visual-coordinate">N 04° 28'  E 07° 19'</span>
+      </div>
+      <div class="hero-bottom-line"><span>SCROLL TO EXPLORE</span><span class="scroll-line"></span><span>01 / 04</span></div>
+    </section>
+
+    <section class="ticker" aria-label="NEXUS principles">
+      <div class="ticker-track"><span>DISCOVER</span><b>✳</b><span>COMPETE</span><b>✳</b><span>EVOLVE</span><b>✳</b><span>CONNECT</span><b>✳</b><span>DISCOVER</span><b>✳</b><span>COMPETE</span><b>✳</b><span>EVOLVE</span><b>✳</b><span>CONNECT</span><b>✳</b></div>
+    </section>
+
+    <section class="content-section section-shell" id="universe">
+      <div class="section-heading reveal">
+        <div><span class="section-kicker">01 / THE UNIVERSE</span><h2>More than a game.<br><span class="muted-heading">A world to belong to.</span></h2></div>
+        <p>Every player has a story. NEXUS gives yours a place to grow, with experiences and people worth coming back for.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large reveal">
+          <div class="feature-art art-discover"><div class="art-sun"></div><div class="art-mountain mountain-one"></div><div class="art-mountain mountain-two"></div><span class="art-tag">01 — EXPLORE</span></div>
+          <div class="feature-info"><div><h3>Discover new worlds</h3><p>Find your next obsession and explore experiences beyond your usual queue.</p></div><span class="feature-number">01</span></div>
+        </article>
+        <article class="feature-card reveal reveal-delay">
+          <div class="feature-art art-compete"><div class="crosshair"></div><span class="art-tag">02 — COMPETE</span><div class="rank-chip">RANK // 001</div></div>
+          <div class="feature-info"><div><h3>Test your limits</h3><p>Take on missions, track your progress and climb the ranks.</p></div><span class="feature-number">02</span></div>
+        </article>
+        <article class="feature-card reveal">
+          <div class="feature-art art-connect"><div class="connect-orb orb-one"></div><div class="connect-orb orb-two"></div><div class="connect-orb orb-three"></div><span class="art-tag">03 — CONNECT</span></div>
+          <div class="feature-info"><div><h3>Find your people</h3><p>Meet players, share your wins and build your own squad.</p></div><span class="feature-number">03</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="mission-section" id="missions">
+      <div class="mission-inner section-shell">
+        <div class="mission-copy reveal"><span class="section-kicker">02 / YOUR JOURNEY</span><h2>Every legend<br>starts with a <span class="gradient-text">mission.</span></h2><p>Small wins become big stories. Your first challenge is waiting. Complete it to earn your first experience points.</p><a class="button button-primary" href="#community">View your path <span class="button-arrow">↗</span></a></div>
+        <div class="mission-panel reveal reveal-delay">
+          <div class="panel-top"><span><i class="status-dot"></i> STARTER PROTOCOL</span><span class="panel-live">AVAILABLE NOW</span></div>
+          <div class="mission-emblem">✳</div>
+          <span class="mission-type">FIRST CONTACT / 001</span>
+          <h3>Enter the network</h3>
+          <p>Explore the NEXUS universe and get familiar with your new home base.</p>
+          <div class="mission-reward"><span>REWARD</span><strong>+250 XP</strong><span class="reward-icon">✧</span></div>
+          <div class="mission-progress"><span></span></div>
+          <div class="mission-footer"><span>EST. TIME <strong>2 MIN</strong></span><span>DIFFICULTY <strong class="easy">BEGINNER</strong></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community-section section-shell" id="community">
+      <div class="community-card reveal">
+        <div class="community-orb"></div>
+        <div class="community-content"><span class="section-kicker">03 / THE NETWORK</span><h2>Your next chapter<br>starts <span class="gradient-text">here.</span></h2><p>The network is growing. Create your player identity and get ready to make your mark.</p><button class="button button-primary" id="createProfile">Create player identity <span class="button-arrow">↗</span></button></div>
+        <div class="community-side"><div class="side-stat"><strong>01</strong><span>YOUR IDENTITY</span></div><div class="side-stat"><strong>∞</strong><span>POSSIBILITIES</span></div><div class="side-caption">NO TWO JOURNEYS<br>ARE THE SAME.</div></div>
+      </div>
+    </section>
+
+
+    <section class="loadout-section section-shell" id="loadout">
+      <div class="section-heading reveal"><div><span class="section-kicker">03 / THE PLAYGROUND</span><h2>Choose your<br><span class="muted-heading">way to play.</span></h2></div><p>Different worlds. Different rules. One network connecting every kind of player. Pick a portal and see where your next session takes you.</p></div>
+      <div class="mode-grid">
+        <article class="mode-card mode-card-feature reveal"><div class="mode-art mode-art-pvp"><span class="mode-index">MODE_01</span><div class="mode-reticle">⌖</div><span class="mode-tag">HIGH INTENSITY</span></div><div class="mode-copy"><div><span class="mode-type">COMPETITIVE // PVP</span><h3>THE ARENA</h3><p>Outplay, adapt and climb. A proving ground for sharp decisions and team coordination.</p></div><span class="mode-arrow">↗</span></div></article>
+        <article class="mode-card reveal reveal-delay"><div class="mode-art mode-art-explore"><span class="mode-index">MODE_02</span><div class="mode-planet"></div><span class="mode-tag">OPEN WORLD</span></div><div class="mode-copy"><div><span class="mode-type">EXPLORATION // PVE</span><h3>FRONTIER</h3><p>Head beyond the map, uncover secrets and chart unknown territory.</p></div><span class="mode-arrow">↗</span></div></article>
+        <article class="mode-card reveal"><div class="mode-art mode-art-coop"><span class="mode-index">MODE_03</span><div class="coop-symbol">✣</div><span class="mode-tag">SQUAD PROTOCOL</span></div><div class="mode-copy"><div><span class="mode-type">CO-OP // SOCIAL</span><h3>THE SYNDICATE</h3><p>Build a squad, take on shared objectives and make the kind of memories that stick.</p></div><span class="mode-arrow">↗</span></div></article>
+      </div>
+      <div class="dossier-strip reveal"><div class="dossier-avatar"><span>NX</span><i></i></div><div class="dossier-main"><span class="section-kicker">PLAYER DOSSIER / LOCAL PROFILE</span><h3 id="dossierCallsign">UNKNOWN RECRUIT</h3><p>Identity is stored on this device. Create a callsign to activate your player card.</p></div><div class="dossier-stats"><div><strong>LVL 01</strong><span>STARTING RANK</span></div><div><strong>+250</strong><span>FIRST XP REWARD</span></div><button class="button button-outline" id="dossierProfile">EDIT IDENTITY ↗</button></div></div>
+    </section>
+
+    <section class="timeline-section" id="timeline">
+      <div class="section-shell"><div class="section-heading reveal"><div><span class="section-kicker">04 / THE EXPEDITION LOG</span><h2>A universe in<br><span class="muted-heading">constant evolution.</span></h2></div><p>Every update adds another layer to the NEXUS story. This is the network's current roadmap — the next chapter is still being written.</p></div>
+        <div class="timeline-track"><article class="timeline-item reveal"><span class="timeline-node">01</span><div><span class="timeline-state">ONLINE // CURRENT</span><h3>FIRST CONTACT</h3><p>The network opens. Create your identity, explore the sectors and discover the hidden archive.</p></div><time>PHASE 01</time></article><article class="timeline-item reveal"><span class="timeline-node">02</span><div><span class="timeline-state timeline-planned">IN DEVELOPMENT</span><h3>NEW FRONTIERS</h3><p>More worlds, rotating challenges and deeper ways to explore the NEXUS universe.</p></div><time>PHASE 02</time></article><article class="timeline-item reveal"><span class="timeline-node">03</span><div><span class="timeline-state timeline-planned">ON THE HORIZON</span><h3>SQUAD NETWORK</h3><p>Community features, squad identities and shared events for players across the network.</p></div><time>PHASE 03</time></article></div>
+      </div>
+    </section>
+
+    <section class="techlab-section section-shell" id="techlab">
+      <div class="section-heading reveal"><div><span class="section-kicker">05 / THE TECH LAB</span><h2>Built from<br><span class="muted-heading">more than pixels.</span></h2></div><p>The systems powering this experience. A playful field guide to the tools, mechanics and creative energy behind NEXUS.</p></div>
+      <div class="tech-grid"><div class="tech-tile reveal"><span class="tech-glyph">⌘</span><strong>HTML</strong><small>STRUCTURE</small></div><div class="tech-tile reveal reveal-delay"><span class="tech-glyph">✳</span><strong>CSS</strong><small>VISUAL SYSTEMS</small></div><div class="tech-tile reveal"><span class="tech-glyph">JS</span><strong>JAVASCRIPT</strong><small>INTERACTIVITY</small></div><div class="tech-tile reveal reveal-delay"><span class="tech-glyph">◈</span><strong>WEBGL</strong><small>3D ATMOSPHERE</small></div><div class="tech-tile reveal"><span class="tech-glyph">⌁</span><strong>LOCAL SAVE</strong><small>PLAYER DATA</small></div><div class="tech-tile reveal reveal-delay"><span class="tech-glyph">⟁</span><strong>SECRET LORE</strong><small>HIDDEN SYSTEMS</small></div></div>
+    </section>
+
+    <section class="archive-section section-shell" id="archive">
+      <div class="section-heading reveal"><div><span class="section-kicker">04 / RESTRICTED DATABASE</span><h2>Classified<br><span class="muted-heading">NEXUS archive.</span></h2></div><p>Fragments recovered from the network. Some files are corrupted. Others were never meant to be found.</p></div>
+      <div class="archive-grid">
+        <article class="archive-file reveal"><span class="file-code">FILE_001 // PUBLIC</span><div class="file-icon">▤</div><h3>WELCOME, RECRUIT</h3><p>Your callsign is your first mark in the network. The rest is still being written.</p><span class="file-status">ACCESS GRANTED</span></article>
+        <article class="archive-file archive-locked reveal reveal-delay"><span class="file-code">FILE_007 // ENCRYPTED</span><div class="file-icon">⌑</div><h3>THE NULL INCIDENT</h3><p>A system record with missing timestamps and an unfamiliar signature.</p><span class="file-status">LOCKED — use terminal command: archive</span></article>
+        <article class="archive-file archive-locked reveal"><span class="file-code">FILE_013 // CORRUPTED</span><div class="file-icon">⟁</div><h3>SYSTEM-NULL</h3><p>“If you can read this, the network has noticed you.”</p><span class="file-status">LOCKED — use terminal command: secret</span></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer section-shell"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span><span></span></span><span>NEXUS<span class="brand-period">.</span></span></a><span>© <span id="year"></span> NEXUS NETWORK. ALL SYSTEMS NOMINAL.</span><a href="#top" class="back-top">BACK TO TOP ↑</a></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="profile-dialog" id="profileDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Close dialog">×</button>
+    <span class="section-kicker">PLAYER REGISTRATION / 001</span>
+    <h2>Claim your <span class="gradient-text">identity.</span></h2>
+    <p class="dialog-description">Choose a callsign. Your player profile preview will be created on this device.</p>
+    <form id="profileForm">
+      <label for="callsign">PLAYER CALLSIGN</label>
+      <input id="callsign" name="callsign" type="text" minlength="3" maxlength="16" placeholder="e.g. GhostRunner" required autocomplete="nickname">
+      <button class="button button-primary form-submit" type="submit">Initialize profile ↗</button>
+    </form>
+    <p class="dialog-note">Prototype only — accounts and cloud saves arrive in a later milestone.</p>
+  </dialog>
+  <div class="terminal-backdrop" id="terminalBackdrop" hidden>
+    <section class="terminal-window" role="dialog" aria-modal="true" aria-labelledby="terminalTitle">
+      <div class="terminal-top"><div><i></i><i></i><i></i><span id="terminalTitle">NEXUS // UNDERGROUND TERMINAL</span></div><button id="terminalClose" aria-label="Close terminal">×</button></div>
+      <div class="terminal-output" id="terminalOutput" aria-live="polite"><p class="terminal-muted">NEXUS OS [build 07.11] — fictional interface</p><p>Connection established. Type <b>help</b> to view available commands.</p></div>
+      <form class="terminal-input-row" id="terminalForm"><label for="terminalInput">recruit@nexus:~$</label><input id="terminalInput" autocomplete="off" spellcheck="false" aria-label="Terminal command"><button type="submit">RUN</button></form>
+      <div class="terminal-hint">TIP: press CTRL + ` to toggle terminal · ESC to close</div>
+    </section>
+  </div>
+  <div class="settings-backdrop" id="settingsBackdrop" hidden>
+    <section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="settings-head"><div><span class="section-kicker">NEXUS CONTROL</span><h2 id="settingsTitle">System settings</h2></div><button id="settingsClose" aria-label="Close settings">×</button></div>
+      <label class="setting-row"><span><b>Ambient sound</b><small>Optional low-volume interface ambience</small></span><input type="checkbox" id="soundSetting"></label>
+      <label class="setting-row"><span><b>Visual events</b><small>Occasional harmless screen glitches</small></span><input type="checkbox" id="eventsSetting" checked></label>
+      <label class="setting-row"><span><b>Cursor glow</b><small>Pointer-following ambient light</small></span><input type="checkbox" id="glowSetting" checked></label>
+      <label class="setting-row"><span><b>Reduced motion</b><small>Minimize animated effects</small></span><input type="checkbox" id="motionSetting"></label>
+      <p class="settings-note">Settings are saved only in this browser. Ambient sound starts only after you turn it on.</p>
+    </section>
+  </div>
+  <div class="cyber-event" id="cyberEvent" role="status" aria-live="polite"></div>
+</body>
+</html>
